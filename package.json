@@ -3,5 +3,5 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "scripts": { "test": "node --test test/triage.test.js" }
+  "scripts": { "test": "node --test test/triage.test.js test/issue.test.js" }
 }
