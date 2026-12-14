@@ -10,7 +10,7 @@ test('builds a Jira issue body with priority, labels and ADF description', () =>
   const f = r.body.fields;
   assert.strictEqual(f.project.key, 'COLD');
   assert.strictEqual(f.priority.name, 'Highest');
-  assert.deepStrictEqual(f.labels, ['cold-chain', 'site-abidjan-march-1']);
+  assert.deepStrictEqual(f.labels, ['cold-chain', 'site-abidjan-market-1']);
   assert.strictEqual(f.description.type, 'doc');
   assert.strictEqual(f.description.version, 1);
   const list = f.description.content.find((n) => n.type === 'bulletList');
