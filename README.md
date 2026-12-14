@@ -19,5 +19,8 @@ The agent needs Rovo enabled on the site.
 ## Rules
 Priority is Low within the limit, Highest if power is off, 6 C or more above the limit, or 120 minutes or more above; High at 3 C or 60 minutes; Medium otherwise. Limits per product are placeholders (fish 2, meat 4, dairy 4, vegetables 8) and must come from the shop's HACCP plan.
 
+## Privacy
+The app keeps no data. It reads the alert fields it is given, returns a priority, and, when asked, creates one Jira issue in the project the user names. Nothing is stored outside Jira and no external service is called.
+
 ## License
 MIT
