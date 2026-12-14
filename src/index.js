@@ -1,14 +1,12 @@
-// Forge entry points. UNTESTED inside Forge: needs the Forge CLI and an Atlassian site.
-// The logic they call is tested by `npm test`.
-const { triage } = require('./triage');
-const { buildIssue } = require('./issue');
+// Forge entry points. The logic they call is tested by `npm test`.
+import api, { route } from '@forge/api';
+import { triage as triageAlert } from './triage.js';
+import { buildIssue } from './issue.js';
 
-exports.triage = async (payload) => triage(payload);
+export const triage = async (payload) => triageAlert(payload);
 
-// Creates the Jira issue. Requires the write:jira-work scope in the manifest and the
-// @forge/api package; both are added when the app is created with the CLI.
-exports.createIssue = async (payload) => {
-  const { default: api, route } = await import('@forge/api');
+// Creates the Jira issue (write:jira-work scope in manifest.yml).
+export const createIssue = async (payload) => {
   const built = buildIssue(payload, payload.projectKey);
   if (!built.ok) return built;
   const res = await api.asApp().requestJira(route`/rest/api/3/issue`, {

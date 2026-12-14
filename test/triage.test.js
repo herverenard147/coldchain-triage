@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert');
-const { triage } = require('../src/triage');
+import test from 'node:test';
+import assert from 'node:assert';
+import { triage } from '../src/triage.js';
 
 const base = { site: 'Abidjan-1', tempC: 3, product: 'fish', minutesAbove: 10, powerOk: true };
 

@@ -40,4 +40,4 @@ function triage(alert) {
   };
 }
 
-module.exports = { triage, validate, LIMITS };
+export { triage, validate, LIMITS };

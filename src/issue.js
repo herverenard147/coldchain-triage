@@ -1,6 +1,6 @@
 // Builds the body of POST /rest/api/3/issue from an alert and its triage result.
 // Pure function: the Forge wrapper only has to send it with requestJira.
-const { triage } = require('./triage');
+import { triage } from './triage.js';
 
 function adfParagraph(text) {
   return { type: 'paragraph', content: [{ type: 'text', text }] };
@@ -39,4 +39,4 @@ function buildIssue(alert, projectKey, issueType = 'Task') {
   };
 }
 
-module.exports = { buildIssue };
+export { buildIssue };

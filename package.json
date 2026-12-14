@@ -3,5 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "scripts": { "test": "node --test test/triage.test.js test/issue.test.js" }
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/triage.test.js test/issue.test.js"
+  },
+  "dependencies": {
+    "@forge/api": "8.6.0"
+  }
 }

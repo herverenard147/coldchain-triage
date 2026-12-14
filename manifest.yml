@@ -1,0 +1,56 @@
+modules:
+  rovo:agent:
+    - key: coldchain-triage-agent
+      name: Cold chain triage
+      description: Turns a cold-room temperature alert into a prioritised action list and a Jira issue.
+      prompt: |
+        You help shop staff react to cold-room alerts. Ask for the site, the product,
+        the temperature, the minutes above the limit and whether the power is on.
+        Call the triage-alert action and answer with the priority and the recommended
+        actions. Never invent readings. If the user asks for a ticket, call create-alert-issue
+        with the same data and the Jira project key.
+      conversationStarters:
+        - Fish is at 9 C for 40 minutes and the power is off
+        - Triage a cold-room alert
+      actions:
+        - triage-alert
+        - create-alert-issue
+  action:
+    - key: triage-alert
+      name: Triage a cold-room alert
+      function: triage
+      actionVerb: GET
+      description: Returns priority and recommended actions for one alert.
+      inputs:
+        site: { title: Site, type: string, required: true, description: "Site" }
+        product: { title: Product (fish, meat, dairy, vegetables), type: string, required: true, description: "Product: fish, meat, dairy or vegetables" }
+        tempC: { title: Temperature in C, type: number, required: true, description: "Temperature in C" }
+        minutesAbove: { title: Minutes above limit, type: number, required: true, description: "Minutes above limit" }
+        powerOk: { title: Power is on, type: boolean, required: true, description: "Power is on" }
+    - key: create-alert-issue
+      name: Create a Jira issue for an alert
+      function: createIssue
+      actionVerb: CREATE
+      description: Creates a Jira issue from the triage result.
+      inputs:
+        projectKey: { title: Jira project key, type: string, required: true, description: "Jira project key" }
+        site: { title: Site, type: string, required: true, description: "Site" }
+        product: { title: Product, type: string, required: true, description: "Product" }
+        tempC: { title: Temperature in C, type: number, required: true, description: "Temperature in C" }
+        minutesAbove: { title: Minutes above limit, type: number, required: true, description: "Minutes above limit" }
+        powerOk: { title: Power is on, type: boolean, required: true, description: "Power is on" }
+  function:
+    - key: triage
+      handler: index.triage
+    - key: createIssue
+      handler: index.createIssue
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/946fbb38-6c37-4469-a02a-6c88f823ebcb
+permissions:
+  scopes:
+    - write:jira-work
+    - read:jira-work

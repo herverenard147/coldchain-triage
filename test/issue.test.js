@@ -1,8 +1,8 @@
-const test = require('node:test');
-const assert = require('node:assert');
-const { buildIssue } = require('../src/issue');
+import test from 'node:test';
+import assert from 'node:assert';
+import { buildIssue } from '../src/issue.js';
 
-const alert = { site: 'Abidjan Marché 1', tempC: 9, product: 'fish', minutesAbove: 30, powerOk: false };
+const alert = { site: 'Abidjan Market 1', tempC: 9, product: 'fish', minutesAbove: 30, powerOk: false };
 
 test('builds a Jira issue body with priority, labels and ADF description', () => {
   const r = buildIssue(alert, 'COLD');
